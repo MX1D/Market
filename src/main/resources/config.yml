@@ -1,0 +1,81 @@
+# sqlite needs no setup, use mysql if you already run a database server.
+# a database belongs to one server, don't share it
+storage: sqlite
+
+mysql:
+  host: "localhost"
+  port: 3306
+  database: "market"
+  username: ""
+  password: ""
+
+# builtin keeps the balances in the database above, vault uses your economy plugin.
+# storage and economy are only read on startup
+economy: builtin
+# what a new player gets with the builtin economy
+start_balance: 1000
+
+auction:
+  # what a seller can pick from, d h m s
+  durations: ["1h", "6h", "1d", "3d"]
+  max_price: 1000000000
+  # a bid has to beat the last one by the bigger of the two
+  bid_step:
+    percent: 5
+    minimum: 1
+  # a bid in the last seconds leaves at least this much time, 0 turns it off
+  extend_seconds: 30
+  # paid when listing and not given back, the percentage is of the start price. everything is rounded down
+  listing_fee:
+    flat: 10
+    percent: 1
+  # taken from what the seller gets
+  sales_tax_percent: 5
+  # when a seller can take an auction down: always, without_bids or never
+  cancel: without_bids
+
+# auctions a player can have at once. everyone has the default,
+# the others need the permission market.limit.<name>, the highest one counts
+limits:
+  default: 5
+  vip: 15
+  staff: 50
+
+# can't be sold, not inside of a shulker box or bundle either
+blocked_items:
+  - BEDROCK
+  - BARRIER
+  - COMMAND_BLOCK
+  - STRUCTURE_BLOCK
+  - DEBUG_STICK
+
+# up to 8, * stands for anything. an item is in the first one it matches
+categories:
+  weapons:
+    icon: DIAMOND_SWORD
+    name: "<red>Weapons"
+    items: ["*_SWORD", "*_SPEAR", "BOW", "CROSSBOW", "TRIDENT", "MACE", "*ARROW"]
+  tools:
+    icon: IRON_PICKAXE
+    name: "<aqua>Tools"
+    items: ["*_PICKAXE", "*_AXE", "*_SHOVEL", "*_HOE", "SHEARS", "FISHING_ROD", "FLINT_AND_STEEL", "BRUSH", "SPYGLASS", "*BUCKET"]
+  armor:
+    icon: NETHERITE_CHESTPLATE
+    name: "<blue>Armor"
+    items: ["*_HELMET", "*_CHESTPLATE", "*_LEGGINGS", "*_BOOTS", "ELYTRA", "SHIELD", "*_HORSE_ARMOR", "WOLF_ARMOR"]
+  magic:
+    icon: ENCHANTED_BOOK
+    name: "<light_purple>Magic"
+    items: ["ENCHANTED_BOOK", "*POTION", "TOTEM_OF_UNDYING", "ENDER_PEARL", "ENDER_EYE", "EXPERIENCE_BOTTLE", "*_SMITHING_TEMPLATE"]
+  food:
+    icon: GOLDEN_CARROT
+    name: "<gold>Food"
+    items: ["*APPLE", "*CARROT", "*BREAD", "COOKED_*", "*_STEW", "*_SOUP", "CAKE", "COOKIE", "MELON_SLICE", "HONEY_BOTTLE"]
+  materials:
+    icon: DIAMOND
+    name: "<green>Materials"
+    items: ["*_INGOT", "*_NUGGET", "RAW_*", "*_ORE", "DIAMOND*", "EMERALD*", "COAL*", "LAPIS*", "REDSTONE*", "QUARTZ*", "NETHERITE*", "AMETHYST*"]
+  other:
+    icon: CHEST
+    name: "<gray>Everything else"
+    items: ["*"]

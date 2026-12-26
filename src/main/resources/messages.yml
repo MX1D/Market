@@ -1,0 +1,253 @@
+# MiniMessage, leave a message empty to turn it off
+# a message ending in _one is used instead of the one above it when the number is 1
+money: "<gold><amount> <yellow>coins"
+money_one: "<gold><amount> <yellow>coin"
+
+listed: "<green>Your <white><item></white> is up for auction, starting at <money>."
+bid_placed: "<green>You bid <money> on <white><item></white>."
+bid_received: "<gray><white><player></white> bid <money> on your <white><item></white>."
+balance: "<gray>You have <money>."
+
+# what happened to an auction, also shown at the next login
+notice:
+  sold: "<green>Your <white><item></white> was sold, you get <money>."
+  won: "<green>You won the auction for <white><item></white>!"
+  bought: "<green>You bought <white><item></white>."
+  outbid: "<yellow>Somebody else has the highest bid on <white><item></white>. <gray>Your <money> are refunded."
+  expired: "<yellow>Nobody bid on your <white><item></white>, you get it back."
+  cancelled: "<gray>You took your <white><item></white> off the market."
+  removed: "<yellow><white><item></white> was taken off the market by staff."
+  refund: "<gray>You get your <money> back."
+
+box_waiting: "<gold>There are <white><count></white> things waiting for you. <click:run_command:'/market box'><hover:show_text:'<gray>Open your collection box'><yellow><u>/market box</u></hover></click>"
+box_waiting_one: "<gold>There is <white><count></white> thing waiting for you. <click:run_command:'/market box'><hover:show_text:'<gray>Open your collection box'><yellow><u>/market box</u></hover></click>"
+in_box: "<gray>It didn't fit, so it is waiting in <click:run_command:'/market box'><yellow><u>/market box</u></click>."
+no_room: "<red>Some of it doesn't fit, make some room first."
+make_room: "<red>There is no room for the item that wasn't listed. Make some and open <yellow>/market box</yellow> to get it back."
+
+nothing_in_hand: "<red>Hold the item you want to sell."
+item_changed: "<red>The item in your hand has changed, try again."
+item_blocked: "<red>This item can't be sold."
+item_too_big: "<red>There is too much written in or on this item, the market can't take it."
+limit_reached: "<red>You can't have more than <limit> auctions at once."
+limit_reached_one: "<red>You can't have more than <limit> auction at once."
+price_invalid: "<red>The price has to be between 1 and <money>."
+buy_now_invalid: "<red>The buy-now price has to be above the start price and at most <money>."
+not_a_number: "<red>'<text>' is not a price. Try 1500 or 1.5k."
+wrong_duration: "<red>An auction can't run for '<text>'."
+
+no_permission: "<red>You are not allowed to do that."
+confiscated: "<red>Staff took your <white><item></white> off the market and kept it."
+gone: "<red>This auction is over."
+own: "<red>This is your own auction."
+leading: "<yellow>You already have the highest bid."
+too_high: "<red>You can't bid more than <limit>."
+too_low: "<red>Your bid has to be at least <money>."
+use_buy_now: "<yellow>That is as much as the buy-now price, use that instead."
+has_bids: "<red>This auction can't be cancelled anymore."
+no_money: "<red>You don't have enough money for that."
+busy: "<yellow>One moment, your last purchase is still being finished."
+failed: "<red>That didn't work. Nothing is lost, whatever was taken comes back in a few seconds."
+unavailable: "<red>The market is closed for a moment. Nothing is lost, try again soon."
+payment_unclear: "<red>The economy plugin didn't answer about your <money>. Staff can see it and sort it out."
+players_only: "<red>Only a player can do this."
+
+admin:
+  reloaded: "<green>Reloaded config.yml and messages.yml."
+  reload_failed: "<red>config.yml has an error, the old settings stay. See the console."
+  removed: "<green>Auction <white>#<id></white> is off the market."
+  unknown_player: "<red><name> has never been on this server."
+  vault_balance: "<red>Your economy plugin has the balances, use its commands."
+  balance_changed: "<green>Changed the balance of <white><name></white> by <money>."
+  balance_failed: "<red><name> doesn't have that much, or would have too much."
+  log_title: "<gold>Log of <white><name>"
+  log_empty: "<gray>There is nothing in the log for <white><name></white>."
+  log_line: "<dark_gray><time> ago <white><player> <gray><action> <white><item></white> #<id> <money>"
+  unclear_empty: "<gray>There is no unclear payment like that."
+  unclear_line: "<yellow><name> <money> <click:run_command:'/market admin unclear <id> pay'><green><u>[pay]</u></click> <click:run_command:'/market admin unclear <id> drop'><red><u>[drop]</u></click> <dark_gray><id>"
+  unclear_settled: "<green>That is settled."
+
+dialog:
+  done: "<green>Done"
+  back: "<gray>Back"
+  search:
+    title: "Search the market"
+    label: "Item, enchantment or seller"
+  bid:
+    title: "Place a bid"
+    label: "Your bid, for example 1500 or 1.5k"
+  start_price:
+    title: "Start price"
+    label: "The first bid has to be at least this"
+  buy_now:
+    title: "Buy-now price"
+    label: "Leave it empty to only take bids"
+
+menu:
+  back:
+    name: "<gray>Back"
+  next_page:
+    name: "<yellow>Next page"
+    lore: ["<gray>Page <page> of <pages>"]
+  previous_page:
+    name: "<yellow>Previous page"
+    lore: ["<gray>Page <page> of <pages>"]
+
+  # below the lore of every item that is for sale
+  listing:
+    seller: "<gray>Seller <white><player>"
+    start_price: "<gray>Starts at <money>"
+    current_bid: "<gray>Highest bid <money> <gray>by <white><player>"
+    buy_now: "<gray>Buy now for <money>"
+    time_left: "<gray>Ends in <aqua><time>"
+    last_minute: "<gray>Ends in <red><bold><time>"
+    ending: "<red>Ending now"
+    click: "<yellow>Click to view"
+
+  # what is in a shulker box or a bundle
+  contents:
+    line: "<gray><count>x <white><item>"
+    more: "<gray>and <count> more"
+
+  browse:
+    title: "Market"
+    all:
+      name: "<yellow>Everything"
+    category_count: "<gray><count> for sale"
+    empty:
+      name: "<gray>Nothing is for sale here"
+    nothing_found:
+      name: "<gray>Nothing found for <white><text>"
+    balance:
+      name: "<money>"
+      lore: ["<gray>Your balance"]
+    search:
+      name: "<yellow>Search"
+      lore: ["<gray>By item, enchantment or seller"]
+    searching:
+      name: "<yellow>Searching for <white><text>"
+      lore: ["<gray>Click to show everything again"]
+    sort:
+      name: "<yellow>Sort by"
+      ending: "Ending soon"
+      newest: "Newest"
+      cheapest: "Lowest price"
+      priciest: "Highest price"
+      selected: "<gold>▸ <white><name>"
+      unselected: "<dark_gray>  <gray><name>"
+      lore: ["", "<gray>Click to change"]
+    sell:
+      name: "<green>Sell an item"
+      lore: ["<gray>Puts what you are holding up for auction"]
+    own:
+      name: "<yellow>My auctions"
+      lore: ["<gray>What you are selling and bidding on"]
+    box:
+      name: "<light_purple>Collection box"
+      lore: ["<gray>Items and money that are waiting for you"]
+
+  auction:
+    title: "Auction"
+    over:
+      name: "<red>This auction is over"
+    bid:
+      name: "<gold>Bid <money>"
+      lore: ["<gray>The lowest bid that counts right now"]
+    custom_bid:
+      name: "<yellow>Bid something else"
+      lore: ["<gray>At least <money>"]
+    buy_now:
+      name: "<green>Buy now for <money>"
+      lore: ["<gray>Ends the auction, the item is yours"]
+    only_buy_now:
+      name: "<gray>Too late to bid"
+      lore: ["<gray>The next bid would reach the buy-now price"]
+    leading:
+      name: "<green>You have the highest bid"
+      lore: ["<gray>You get your money back if somebody outbids you"]
+    history:
+      name: "<yellow>Ends in <aqua><time>"
+      lore: ["", "<gray>Bids"]
+    history_line: "<white><player> <money> <dark_gray><time> ago"
+    no_bids: "<gray>Nobody has bid yet"
+    cancel:
+      name: "<red>Cancel this auction"
+      lore: ["<gray>You get the item back, but not the listing fee"]
+    cannot_cancel:
+      name: "<gray>This can't be cancelled anymore"
+    return:
+      name: "<red>Staff: return to the seller"
+      lore: ["<gray>The highest bidder is refunded"]
+    remove:
+      name: "<red>Staff: confiscate"
+      lore: ["<gray>The item goes to you, the highest bidder is refunded"]
+
+  confirm:
+    title: "Are you sure?"
+    bid:
+      name: "<green><bold>Bid <money>"
+      lore: ["<gray>You have <balance>", "<gray>After this <after>", "", "<gray>You get it back if somebody outbids you"]
+    buy_now:
+      name: "<green><bold>Buy for <money>"
+      lore: ["<gray>You have <balance>", "<gray>After this <after>"]
+    cancel:
+      name: "<green><bold>Take it off the market"
+      lore: ["<gray>The listing fee is not refunded"]
+    return:
+      name: "<green><bold>Return it to the seller"
+    remove:
+      name: "<green><bold>Confiscate it"
+    too_expensive:
+      name: "<red>You can't afford this"
+      lore: ["<gray>It costs <money>", "<gray>You have <balance>"]
+    "no":
+      name: "<red><bold>Back"
+
+  sell:
+    title: "Sell an item"
+    not_set: "<gray>not set"
+    start_price:
+      name: "<gold>Start price"
+      lore: ["<money>", "", "<yellow>Click to change"]
+    buy_now:
+      name: "<green>Buy-now price"
+      lore: ["<money>", "", "<gray>Anyone who pays this gets it right away", "<yellow>Click to change"]
+    duration:
+      name: "<aqua>Duration"
+      lore: ["<white><time>", "", "<yellow>Click to change"]
+    no_price:
+      name: "<gray>Set a start price first"
+      lore: ["<gray>At most <money>"]
+    confirm:
+      name: "<green><bold>Put it up for auction"
+      lore: ["<gray>Listing fee <fee>", "<gray>Tax when it sells <white><tax>%", "<gray>Your auctions <white><count>/<limit>"]
+
+  own:
+    title: "My auctions"
+    selling:
+      name: "<green>Selling"
+      lore: ["<white><count>/<limit>"]
+    bids:
+      name: "<gold>Bidding"
+      lore: ["<white><count>"]
+    leading: "<green>You have the highest bid"
+    outbid: "<red>You were outbid"
+
+  box:
+    title: "Collection box"
+    info:
+      name: "<light_purple>Collection box"
+      lore: ["<white><count> <gray>waiting for you"]
+    collect_all:
+      name: "<green>Collect everything"
+    click: "<yellow>Click to collect"
+    age: "<dark_gray><time> ago"
+    reason:
+      sold: "<gray>You sold <white><item>"
+      won: "<gray>You won this auction"
+      bought: "<gray>You bought this"
+      outbid: "<gray>You were outbid on <white><item>"
+      expired: "<gray>Nobody bid on it"
+      cancelled: "<gray>You cancelled the auction"
+      removed: "<gray>Taken off the market"
+      refund: "<gray>Refund"

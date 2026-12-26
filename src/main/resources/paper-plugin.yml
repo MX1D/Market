@@ -1,0 +1,22 @@
+name: Market
+version: '${version}'
+main: net.mx1d.market.Market
+api-version: '26.3'
+author: MX1D
+description: An auction house with bids, buy-now prices and a collection box
+license: MIT
+dependencies:
+  server:
+    Vault:
+      load: BEFORE
+      required: false
+permissions:
+  market.use:
+    description: Open the market, bid and buy
+    default: true
+  market.sell:
+    description: Put items up for auction
+    default: true
+  market.admin:
+    description: Take down auctions, read the log and change balances
+    default: op
